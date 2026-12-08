@@ -10,4 +10,4 @@ Plain HTML, CSS and JavaScript, no build step. Hosted on Cloudflare, which redep
 - `assets/hero.jpg`: main photo
 - `assets/photos/`: gallery photos
 - `assets/about.mp4`: portrait video for the About section
-- `ra-proposal.html` (+ `ra-proposal.css`): hidden page, "The Stunt Riders Show 2027 for RA Monster Events". Not linked anywhere and marked `noindex`; open it at `/ra-proposal.html`. Photos in `assets/stunt-riders-show/` are copied from the styliemedia/TheStuntRidersShow repo.
+- `ra-proposal.html` (+ `ra-proposal.css`): hidden page, "The Stunt Riders Show 2027 for RA Monster Events", with additional stunts by Tony Baily. Not linked anywhere and marked `noindex`; open it at `/ra-proposal.html`. Photos are off for now; the ones for it are kept in `assets/stunt-riders-show/` (copied from the styliemedia/TheStuntRidersShow repo).

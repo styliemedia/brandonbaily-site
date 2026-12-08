@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Hidden page: not linked from anywhere on the site and kept out of search engines. -->
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Stunt proposal builder | Brandon Baily</title>
+  <title>Show proposal builder | Brandon Baily</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 <header class="topbar">
   <div class="topbar__inner">
     <a class="topbar__name" href="./">Brandon <span>Baily</span></a>
-    <span class="pb__crumb">Stunt proposal builder · RA Monster Events</span>
+    <span class="pb__crumb">Show proposal builder · RA Monster Events</span>
     <button type="button" class="btn btn--orange btn--small" id="print">Save as PDF</button>
   </div>
 </header>
@@ -40,30 +40,25 @@
 
     <form id="form" autocomplete="off">
       <fieldset>
-        <legend>The stunt</legend>
-        <label>Stunt name <input name="title" placeholder="e.g. Two-wheel car slalom through the fire line"></label>
+        <legend>The show</legend>
+        <label>Header <input name="title" placeholder="e.g. The Stunt Riders Show – 2027"></label>
+        <label>For <input name="forName" placeholder="RA Monster Events"></label>
+        <label>Handwritten line <input name="slot" placeholder="e.g. bikes, quads, stunt vehicles and fire!"></label>
+        <div class="pb__label">Cover photo</div>
+        <div id="cover"></div>
         <div class="pb__grid">
-          <label>Act type
-            <select name="actType">
-              <option>Car stunt</option>
-              <option>Quad / ATV stunt</option>
-              <option>Motorbike stunt</option>
-              <option>Monster truck</option>
-              <option>Combined act</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label>Duration (minutes) <input name="duration" inputmode="numeric" placeholder="e.g. 4"></label>
+          <label>Act <input name="actType" placeholder="e.g. Bikes, quads, cars and fire"></label>
+          <label>Show length (minutes) <input name="duration" inputmode="numeric" placeholder="e.g. 30"></label>
+          <label>Shows a day <input name="perDay" placeholder="e.g. Twice a day"></label>
         </div>
-        <label>The pitch <textarea name="summary" rows="4" placeholder="What the crowd sees, why it's a show-stopper, and where it fits in the running order."></textarea></label>
-        <label>Where it fits in the show <input name="slot" placeholder="e.g. Finale, after the monster truck car crush"></label>
+        <label>About the show <textarea name="summary" rows="9" placeholder="What the crowd sees and why it works. Leave a blank line between paragraphs."></textarea></label>
       </fieldset>
 
       <fieldset>
-        <legend>Running order</legend>
-        <p class="pb__hint">Beat by beat, as the crowd will see it.</p>
+        <legend>The stunts</legend>
+        <p class="pb__hint">In show order. Add a photo to any stunt and it appears in the proposal.</p>
         <ol class="pb__list" data-list="steps"></ol>
-        <button type="button" class="pb__btn" data-add="steps">+ Add a beat</button>
+        <button type="button" class="pb__btn" data-add="steps">+ Add a stunt</button>
       </fieldset>
 
       <fieldset>
@@ -110,7 +105,6 @@
       <fieldset>
         <legend>Cover details</legend>
         <div class="pb__grid">
-          <label>Prepared for <input name="forName" placeholder="RA Monster Events"></label>
           <label>Prepared by <input name="byName" placeholder="Brandon Baily"></label>
           <label>Date <input name="date" type="date"></label>
           <label>Version <input name="version" placeholder="1"></label>

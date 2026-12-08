@@ -42,6 +42,13 @@
 .pb__item-tools { display: flex; gap: 4px; }
 .pb__item-tools button { width: 32px; height: 38px; padding: 0; font-size: 1rem; }
 
+.pb__label { margin-bottom: 6px; font-size: .875rem; font-weight: 700; color: var(--soft); }
+#cover { margin-bottom: 14px; }
+.pb__photo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pb__photo img { width: 72px; height: 54px; object-fit: cover; background: var(--black-3); }
+.pb__photo .pb__file { cursor: pointer; }
+.pb__photo .pb__btn { height: auto; }
+
 .pb__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .pb__actions--small { margin-top: 16px; gap: 8px; }
 
@@ -55,7 +62,16 @@
 .doc__brand { font: 900 1.4rem/1 var(--display); text-transform: uppercase; }
 .doc__brand span { color: var(--orange); }
 .doc__meta { font: 700 .7rem/1.4 var(--label); letter-spacing: .25em; text-transform: uppercase; color: #666; text-align: right; }
-.doc__kicker { margin-top: 32px; font: 700 .75rem/1.4 var(--label); letter-spacing: .35em; text-transform: uppercase; color: var(--orange); }
+.doc__hero { margin-top: 28px; }
+.doc__hero--photo { position: relative; display: flex; align-items: flex-end; min-height: 340px; overflow: hidden; background: #111; color: #fff; }
+.doc__hero--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.doc__hero--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,0) 30%, rgba(17,17,17,.55) 55%, rgba(17,17,17,.92) 100%); }
+.doc__hero-text { position: relative; z-index: 1; }
+.doc__hero--photo .doc__hero-text { padding: 24px; }
+.doc__hero--photo .doc__shout { color: #fff; }
+.doc__hero--photo .doc__kicker { margin-top: 0; }
+.doc__for { margin-top: 6px; font: 900 clamp(1.4rem, 3vw, 2.1rem)/1 var(--display); text-transform: uppercase; color: var(--orange); }
+.doc__kicker { margin-top: 0; font: 700 .75rem/1.4 var(--label); letter-spacing: .35em; text-transform: uppercase; color: var(--orange); }
 .doc__title { margin-top: 8px; font: 900 clamp(2.2rem, 5vw, 3.6rem)/.92 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
 .doc__shout { display: inline-block; margin-top: 10px; font: 400 1.9rem/1 var(--hand); color: #444; transform: rotate(-2deg); transform-origin: left; }
 .doc__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; margin-top: 24px; background: #ddd; border: 1px solid #ddd; }
@@ -66,6 +82,14 @@
 .doc__section h2 { margin-bottom: 10px; padding-bottom: 6px; font: 900 1.35rem/1 var(--display); text-transform: uppercase; border-bottom: 2px solid #161616; }
 .doc__section p + p { margin-top: 8px; }
 .doc__text { white-space: pre-line; }
+.doc__stunts { padding: 0; list-style: none; counter-reset: st; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+@media (max-width: 560px) { .doc__stunts { grid-template-columns: 1fr; } }
+.doc__stunt { break-inside: avoid; padding-top: 10px; border-top: 1px solid #ddd; }
+.doc__stunt img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 10px; background: #eee; }
+.doc__stunt h3 { font: 900 1.2rem/1.05 var(--display); text-transform: uppercase; margin-bottom: 4px; }
+.doc__stunt h3::before { counter-increment: st; content: counter(st, decimal-leading-zero) " "; color: var(--orange); }
+.doc__stunt p { font-size: .9rem; color: #333; }
+.doc__section--stunts { break-inside: auto; }
 .doc__steps { padding: 0; list-style: none; counter-reset: s; }
 .doc__steps li { position: relative; padding: 6px 0 6px 36px; border-bottom: 1px solid #eee; }
 .doc__steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 4px; font: 900 1.3rem/1 var(--display); color: var(--orange); }
@@ -89,6 +113,8 @@
   .pb__layout { display: block; padding: 0; max-width: none; }
   .pb__preview { position: static; max-height: none; overflow: visible; padding: 0; background: none; }
   .doc { padding: 0; font-size: 10.5pt; }
-  .doc__steps li, .doc__table tr { break-inside: avoid; }
+  .doc__steps li, .doc__table tr, .doc__stunt { break-inside: avoid; }
+  .doc__hero--photo { min-height: 90mm; }
+  .doc__section--stunts { break-before: page; margin-top: 0; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

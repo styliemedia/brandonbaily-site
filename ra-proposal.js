@@ -20,29 +20,29 @@
     steps: [
       ["Team intro", "The riders burst into the arena one after another, waving to the crowd as the commentator introduces the team and sets the scene for what's to come."],
       ["Fire hoop", "A blazing hoop of fire, and every member of the team rides through it, right down to our youngest riders."],
-      ["Feet on seat and feet over bars", "Back to where every stunt rider starts. These balance stunts show the crowd how riders learn to control their bikes, with our younger riders showing off their skills as they lap the arena."],
+      ["Feet on seat and feet over bars", "Back to where every stunt rider starts. These balance stunts show the crowd how riders learn to control their bikes, with our younger riders showing off their skills as they lap the arena.", "assets/stunt-riders-show/tricks.jpg"],
       ["Backwards", "A classic. Riders turn round and face the wrong way on a motorbike or quad, then try it on a push bike too, which always gets a laugh."],
       ["Wheelie bikes", "Our bike riders take to the back wheel, showing off a range of wheelie styles around the arena."],
       ["Wheelie quad", "A quad might be easier to wheelie than a bike, but try doing it slowly across the arena while taking a selfie on someone's phone from the crowd."],
       ["Quad wheelie donuts", "Something never seen in the arena before. With one back tyre let down, the quad wheelies in tight circles around a brave volunteer standing in the middle."],
       ["Two-wheel drive", "A rider tips a quad onto two wheels and keeps it there around the arena, climbing around the bike as it goes, before picking up a passenger for a two-up, two-wheel ride."],
-      ["Uber bike", "How many passengers can one rider carry? Climb aboard for the arena's very own Uber ride."],
-      ["Uber wheelie quad", "The whole team piles onto one quad and tries, with plenty of comedy, to wheelie it up the arena."],
+      ["Uber bike", "How many passengers can one rider carry? Climb aboard for the arena's very own Uber ride.", "assets/stunt-riders-show/titanic.jpg"],
+      ["Uber wheelie quad", "The whole team piles onto one quad and tries, with plenty of comedy, to wheelie it up the arena.", "assets/stunt-riders-show/taxi.jpg"],
       ["Human ramp", "One unlucky rider draws the short straw and lies on the ground while their teammates jump right over them."],
       ["Double bike jump", "Two bikes take off from a medium ramp side by side, then go again for a daring cross jump, passing each other in mid-air."],
       ["Kids' jump", "Our young riders show what they can do, jumping a small ramp through smoke and, of course, fire."],
       ["The shoulders ride", "Our youngest rider sits on a rider's shoulders, waving to the crowd as they ride around the arena."],
-      ["Two-wheel-drive Jeep", "A stunt driver tips a car onto two wheels and drives it around the arena. Whatever the ground is like, Brandon takes it on in a full suit, James Bond style, even picking up a passenger and having one of the jumpers fly right over the top while he's on two wheels."],
-      ["Ramp-to-ground jump", "Our jumpers launch high into the air off the ramp and land on the ground, clearing obstacles and fire, with every jump bigger than the last."],
+      ["Two-wheel-drive Jeep", "A stunt driver tips a car onto two wheels and drives it around the arena. Whatever the ground is like, Brandon takes it on in a full suit, James Bond style, even picking up a passenger and having one of the jumpers fly right over the top while he's on two wheels.", "assets/stunt-riders-show/car.jpg"],
+      ["Ramp-to-ground jump", "Our jumpers launch high into the air off the ramp and land on the ground, clearing obstacles and fire, with every jump bigger than the last.", "assets/stunt-riders-show/jumps.jpg"],
       ["Quad jump", "A quad stunt rider takes on the ramp, flying over fire and even through a hoop of flames. Not quite as big as the ramp-to-ground jump, but the perfect warm-up, especially with the added fire."],
-      ["Fire ride", "Our king of fire rides at a burning wall and blasts out the other side, sometimes on a wheelie, sometimes dragging burning wood and straw with him, just to heat things up."],
+      ["Fire ride", "Our king of fire rides at a burning wall and blasts out the other side, sometimes on a wheelie, sometimes dragging burning wood and straw with him, just to heat things up.", "assets/stunt-riders-show/fire.jpg"],
       ["Fire drag", "A fire stunt rider lies on the ground and is dragged through a burning line of fire."],
       ["Man through fire", "Our fire stunt rider runs straight through a wall of burning fire. Will he come out the other side on fire?"],
       ["Outro", "The team finish with a theatrical send-off of waves, high fives and selfies, getting everyone on their feet to celebrate."],
-    ].map(([name, text]) => ({ name, text })),
+    ].map(([name, text, img]) => ({ name, text, img: img || "" })),
   };
 
-  const DEFAULT_COVER = "assets/hero.jpg";
+  const DEFAULT_COVER = "assets/stunt-riders-show/cover.jpg";
   const urls = {}; // photo id -> object URL
   let idbP;
   const form = document.getElementById("form");
@@ -55,6 +55,8 @@
     // Older drafts used "time" for the step label.
     (p.steps || []).forEach((r) => { if (r.time && !r.name) r.name = r.time; delete r.time; });
     // A draft that was never filled in starts again from the 2027 show.
+    // Give stunts from the 2027 template their show photo, unless it was removed.
+    (p.steps || []).forEach((r) => { if (r.img === undefined) { const t = SHOW_2027.steps.find((x) => x.name === r.name); if (t && t.img) r.img = t.img; } });
     if (!p.title && !p.summary && !(p.steps || []).some((r) => r.name || r.text)) Object.assign(p, JSON.parse(JSON.stringify(SHOW_2027)));
   });
   let current = db.current && db.items[db.current] ? db.current : null;
@@ -367,10 +369,11 @@
   function imgSrc(id, fallback) {
     if (id === "none") return "";
     if (id && urls[id]) return urls[id];
+    if (id && id.startsWith("assets/")) return id; // photo that ships with the site
     return fallback || "";
   }
   function imageIds(p) {
-    return [p.cover, ...(p.steps || []).map((r) => r.img)].filter((id) => id && id !== "none");
+    return [p.cover, ...(p.steps || []).map((r) => r.img)].filter((id) => id && id !== "none" && !id.startsWith("assets/"));
   }
   async function cleanImages() {
     try {

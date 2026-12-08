@@ -10,4 +10,4 @@ Plain HTML, CSS and JavaScript, no build step. Hosted on Cloudflare, which redep
 - `assets/hero.jpg`: main photo
 - `assets/photos/`: gallery photos
 - `assets/about.mp4`: portrait video for the About section
-- `ra-proposal.html` (+ `ra-proposal.css`, `ra-proposal.js`): hidden show proposal builder for RA Monster Events, pre-filled with The Stunt Riders Show 2027. Its photos (`assets/stunt-riders-show/`) are copied from the styliemedia/TheStuntRidersShow repo. Not linked anywhere and marked `noindex`; open it at `/ra-proposal.html`. Proposals and photos save in your browser only; use "Save as PDF" to send one.
+- `ra-proposal.html` (+ `ra-proposal.css`): hidden page, "The Stunt Riders Show 2027 for RA Monster Events". Not linked anywhere and marked `noindex`; open it at `/ra-proposal.html`. Photos in `assets/stunt-riders-show/` are copied from the styliemedia/TheStuntRidersShow repo.

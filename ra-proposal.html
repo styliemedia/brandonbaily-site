@@ -5,132 +5,202 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Hidden page: not linked from anywhere on the site and kept out of search engines. -->
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Show proposal builder | Brandon Baily</title>
+  <title>The Stunt Riders Show 2027 for RA Monster Events | Brandon Baily</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Caslon+Text:wght@700&family=Manrope:wght@400;500;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/stunt-riders-show/cover.jpg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="ra-proposal.css">
 </head>
-<body class="pb">
+<body>
 
 <header class="topbar">
   <div class="topbar__inner">
     <a class="topbar__name" href="./">Brandon <span>Baily</span></a>
-    <span class="pb__crumb">Show proposal builder · RA Monster Events</span>
-    <button type="button" class="btn btn--orange btn--small" id="print">Save as PDF</button>
+    <nav class="topbar__nav" aria-label="This page">
+      <a href="#show">The show</a>
+      <a href="#stunts">The stunts</a>
+    </nav>
+    <a class="btn btn--orange btn--small" href="#contact">Contact</a>
   </div>
 </header>
 
-<main class="pb__layout">
-
-  <!-- Editor -->
-  <section class="pb__editor" aria-label="Proposal details">
-    <div class="pb__saved">
-      <label for="saved-list">Saved proposals</label>
-      <div class="pb__row">
-        <select id="saved-list"></select>
-        <button type="button" class="pb__btn" id="new">New</button>
-        <button type="button" class="pb__btn" id="duplicate">Duplicate</button>
-        <button type="button" class="pb__btn pb__btn--danger" id="delete">Delete</button>
-      </div>
-      <p class="pb__hint" id="status">Saved automatically in this browser.</p>
+<main>
+  <section class="hero show-hero" aria-labelledby="show-title">
+    <div class="hero__photo">
+      <img src="assets/stunt-riders-show/cover.jpg" alt="A motocross rider jumps over a Jeep that is being driven on two wheels" width="1300" height="1423">
     </div>
-
-    <form id="form" autocomplete="off">
-      <fieldset>
-        <legend>The show</legend>
-        <label>Header <input name="title" placeholder="e.g. The Stunt Riders Show – 2027"></label>
-        <label>For <input name="forName" placeholder="RA Monster Events"></label>
-        <label>Handwritten line <input name="slot" placeholder="e.g. bikes, quads, stunt vehicles and fire!"></label>
-        <div class="pb__label">Cover photo</div>
-        <div id="cover"></div>
-        <div class="pb__grid">
-          <label>Act <input name="actType" placeholder="e.g. Bikes, quads, cars and fire"></label>
-          <label>Show length (minutes) <input name="duration" inputmode="numeric" placeholder="e.g. 30"></label>
-          <label>Shows a day <input name="perDay" placeholder="e.g. Twice a day"></label>
-        </div>
-        <label>About the show <textarea name="summary" rows="9" placeholder="What the crowd sees and why it works. Leave a blank line between paragraphs."></textarea></label>
-      </fieldset>
-
-      <fieldset>
-        <legend>The stunts</legend>
-        <p class="pb__hint">In show order. Add a photo to any stunt and it appears in the proposal.</p>
-        <ol class="pb__list" data-list="steps"></ol>
-        <button type="button" class="pb__btn" data-add="steps">+ Add a stunt</button>
-      </fieldset>
-
-      <fieldset>
-        <legend>Vehicles, kit and crew</legend>
-        <label>Vehicles <textarea name="vehicles" rows="2" placeholder="e.g. 1 × Ford Fiesta (two-wheel prepared), 2 × quads"></textarea></label>
-        <label>Props and kit <textarea name="kit" rows="2" placeholder="e.g. Kicker ramp, 4 × straw bales, pyro poles"></textarea></label>
-        <label>Performers and crew <textarea name="crew" rows="2" placeholder="e.g. Brandon Baily (driver), 1 × spotter, arena MC"></textarea></label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Arena requirements</legend>
-        <div class="pb__grid">
-          <label>Minimum arena size <input name="arenaSize" placeholder="e.g. 80 m × 50 m"></label>
-          <label>Surface <input name="surface" placeholder="e.g. Grass, firm and level"></label>
-          <label>Crowd-line distance <input name="crowdLine" placeholder="e.g. 10 m minimum"></label>
-          <label>Set-up / strike time <input name="setup" placeholder="e.g. 10 min / 5 min"></label>
-        </div>
-        <label>Other needs <textarea name="arenaNotes" rows="2" placeholder="Vehicle access, power, fire cover, sound cues, lighting…"></textarea></label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Safety</legend>
-        <p class="pb__hint">Main hazards and how they're controlled. Full risk assessment on request.</p>
-        <ol class="pb__list" data-list="risks"></ol>
-        <button type="button" class="pb__btn" data-add="risks">+ Add a hazard</button>
-      </fieldset>
-
-      <fieldset>
-        <legend>Rehearsal, dates and cost</legend>
-        <label>Rehearsal and development <textarea name="rehearsal" rows="2" placeholder="e.g. Two practice days in March before Pickering"></textarea></label>
-        <label>Proposed events / dates <textarea name="dates" rows="2" placeholder="e.g. Full 2027 tour from Pickering Showground"></textarea></label>
-        <div class="pb__grid">
-          <label>Fee <input name="fee" placeholder="e.g. £450 per show"></label>
-          <label>One-off costs <input name="costs" placeholder="e.g. £300 car prep"></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>References</legend>
-        <label>Video / photo links <textarea name="links" rows="2" placeholder="One link per line"></textarea></label>
-        <label>Anything else <textarea name="notes" rows="3"></textarea></label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Cover details</legend>
-        <div class="pb__grid">
-          <label>Prepared by <input name="byName" placeholder="Brandon Baily"></label>
-          <label>Date <input name="date" type="date"></label>
-          <label>Version <input name="version" placeholder="1"></label>
-          <label>Email <input name="email" type="email" placeholder="info@brandonbaily.co.uk"></label>
-          <label>Phone <input name="phone" type="tel"></label>
-        </div>
-      </fieldset>
-    </form>
-
-    <div class="pb__actions">
-      <button type="button" class="btn btn--orange" id="print2">Save as PDF / print</button>
-      <a class="btn btn--outline" id="email" href="#">Email as text</a>
-      <button type="button" class="btn btn--outline" id="copy">Copy as text</button>
-    </div>
-    <div class="pb__actions pb__actions--small">
-      <button type="button" class="pb__btn" id="export">Download backup (.json)</button>
-      <label class="pb__btn pb__file">Load backup <input type="file" id="import" accept="application/json,.json"></label>
+    <div class="hero__inner">
+      <p class="label">Show proposal · 2027</p>
+      <h1 id="show-title" class="show-hero__title">The Stunt Riders Show <span>2027</span></h1>
+      <p class="show-hero__for">for RA Monster Events</p>
+      <p class="hero__shout">bikes, quads, stunt vehicles and fire!</p>
     </div>
   </section>
 
-  <!-- Live preview (this is what prints) -->
-  <section class="pb__preview" aria-label="Proposal preview">
-    <article class="doc" id="doc"></article>
+  <section id="show" class="section" aria-labelledby="about-show-title">
+    <p class="label">The show</p>
+    <h2 id="about-show-title" class="title">30 minutes, jam-packed</h2>
+    <div class="show-intro">
+      <div class="show-intro__text">
+        <p>We bring together stunts on bikes, quads, stunt vehicles and fire in a jam-packed 30-minute show, performed twice a day and rounded off with live commentary that's perfect for all ages.</p>
+        <p>The team bring real enthusiasm to the arena: they don't just perform in front of the crowd, they bring the show to life and get the crowd involved.</p>
+        <p>From balance stunts on bikes to stunts on cars, finishing with fire, the show entertains every audience.</p>
+      </div>
+      <dl class="subhero__facts show-intro__facts">
+        <div><dt>Show length</dt><dd>30 minutes</dd></div>
+        <div><dt>Shows a day</dt><dd>Twice a day</dd></div>
+        <div><dt>The act</dt><dd>Bikes, quads, stunt vehicles and fire</dd></div>
+        <div><dt>Commentary</dt><dd>Live, all the way through</dd></div>
+        <div><dt>Audience</dt><dd>Perfect for all ages</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="stunts" class="band" aria-labelledby="stunts-title">
+    <div class="section">
+      <div class="section__head">
+        <div>
+          <p class="label">Running order</p>
+          <h2 id="stunts-title" class="title">The stunts</h2>
+        </div>
+        <p class="aside">from the first wave to the last fire!</p>
+      </div>
+      <ol class="stunts">
+        <li class="stunt">
+          <p class="stunt__num">01</p>
+          <h3>Team intro</h3>
+          <p>The riders burst into the arena one after another, waving to the crowd as the commentator introduces the team and sets the scene for what&#x27;s to come.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">02</p>
+          <h3>Fire hoop</h3>
+          <p>A blazing hoop of fire, and every member of the team rides through it, right down to our youngest riders.</p>
+        </li>
+        <li class="stunt stunt--photo">
+          <img class="stunt__img" src="assets/stunt-riders-show/tricks.jpg" alt="A rider balancing on one foot on a moving motorbike" loading="lazy" width="1000" height="750">
+          <p class="stunt__num">03</p>
+          <h3>Feet on seat and feet over bars</h3>
+          <p>Back to where every stunt rider starts. These balance stunts show the crowd how riders learn to control their bikes, with our younger riders showing off their skills as they lap the arena.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">04</p>
+          <h3>Backwards</h3>
+          <p>A classic. Riders turn round and face the wrong way on a motorbike or quad, then try it on a push bike too, which always gets a laugh.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">05</p>
+          <h3>Wheelie bikes</h3>
+          <p>Our bike riders take to the back wheel, showing off a range of wheelie styles around the arena.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">06</p>
+          <h3>Wheelie quad</h3>
+          <p>A quad might be easier to wheelie than a bike, but try doing it slowly across the arena while taking a selfie on someone&#x27;s phone from the crowd.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">07</p>
+          <h3>Quad wheelie donuts</h3>
+          <p>Something never seen in the arena before. With one back tyre let down, the quad wheelies in tight circles around a brave volunteer standing in the middle.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">08</p>
+          <h3>Two-wheel drive</h3>
+          <p>A rider tips a quad onto two wheels and keeps it there around the arena, climbing around the bike as it goes, before picking up a passenger for a two-up, two-wheel ride.</p>
+        </li>
+        <li class="stunt stunt--photo">
+          <img class="stunt__img" src="assets/stunt-riders-show/titanic.jpg" alt="Two riders on one motorbike, one standing with arms outstretched" loading="lazy" width="1000" height="750">
+          <p class="stunt__num">09</p>
+          <h3>Uber bike</h3>
+          <p>How many passengers can one rider carry? Climb aboard for the arena&#x27;s very own Uber ride.</p>
+        </li>
+        <li class="stunt stunt--photo">
+          <img class="stunt__img" src="assets/stunt-riders-show/taxi.jpg" alt="The team piled onto a quad as it tips up" loading="lazy" width="1000" height="750">
+          <p class="stunt__num">10</p>
+          <h3>Uber wheelie quad</h3>
+          <p>The whole team piles onto one quad and tries, with plenty of comedy, to wheelie it up the arena.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">11</p>
+          <h3>Human ramp</h3>
+          <p>One unlucky rider draws the short straw and lies on the ground while their teammates jump right over them.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">12</p>
+          <h3>Double bike jump</h3>
+          <p>Two bikes take off from a medium ramp side by side, then go again for a daring cross jump, passing each other in mid-air.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">13</p>
+          <h3>Kids&#x27; jump</h3>
+          <p>Our young riders show what they can do, jumping a small ramp through smoke and, of course, fire.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">14</p>
+          <h3>The shoulders ride</h3>
+          <p>Our youngest rider sits on a rider&#x27;s shoulders, waving to the crowd as they ride around the arena.</p>
+        </li>
+        <li class="stunt stunt--photo">
+          <img class="stunt__img" src="assets/stunt-riders-show/car.jpg" alt="A blue Jeep driven balanced on two wheels on grass" loading="lazy" width="1000" height="750">
+          <p class="stunt__num">15</p>
+          <h3>Two-wheel-drive Jeep</h3>
+          <p>A stunt driver tips a car onto two wheels and drives it around the arena. Whatever the ground is like, Brandon takes it on in a full suit, James Bond style, even picking up a passenger and having one of the jumpers fly right over the top while he&#x27;s on two wheels.</p>
+        </li>
+        <li class="stunt stunt--photo">
+          <img class="stunt__img" src="assets/stunt-riders-show/jumps.jpg" alt="A motocross rider high in the air off a ramp in front of a big crowd" loading="lazy" width="1000" height="750">
+          <p class="stunt__num">16</p>
+          <h3>Ramp-to-ground jump</h3>
+          <p>Our jumpers launch high into the air off the ramp and land on the ground, clearing obstacles and fire, with every jump bigger than the last.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">17</p>
+          <h3>Quad jump</h3>
+          <p>A quad stunt rider takes on the ramp, flying over fire and even through a hoop of flames. Not quite as big as the ramp-to-ground jump, but the perfect warm-up, especially with the added fire.</p>
+        </li>
+        <li class="stunt stunt--photo">
+          <img class="stunt__img" src="assets/stunt-riders-show/fire.jpg" alt="A rider bursting through a wall of fire on a motorbike" loading="lazy" width="1000" height="750">
+          <p class="stunt__num">18</p>
+          <h3>Fire ride</h3>
+          <p>Our king of fire rides at a burning wall and blasts out the other side, sometimes on a wheelie, sometimes dragging burning wood and straw with him, just to heat things up.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">19</p>
+          <h3>Fire drag</h3>
+          <p>A fire stunt rider lies on the ground and is dragged through a burning line of fire.</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">20</p>
+          <h3>Man through fire</h3>
+          <p>Our fire stunt rider runs straight through a wall of burning fire. Will he come out the other side on fire?</p>
+        </li>
+        <li class="stunt">
+          <p class="stunt__num">21</p>
+          <h3>Outro</h3>
+          <p>The team finish with a theatrical send-off of waves, high fives and selfies, getting everyone on their feet to celebrate.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="book" aria-labelledby="contact-title">
+    <div class="section">
+      <p class="label">For RA Monster Events</p>
+      <h2 id="contact-title" class="book__title">Let's talk 2027</h2>
+      <div class="book__grid">
+        <div>
+          <p class="book__lede">Questions about the show, the running order or what we need in the arena? Get in touch.</p>
+          <a class="book__email" href="mailto:info@brandonbaily.co.uk?subject=The%20Stunt%20Riders%20Show%202027">info@brandonbaily.co.uk</a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
-<script src="ra-proposal.js"></script>
+<footer class="footer">
+  <p>&copy; 2026 Brandon Baily</p>
+  <p><a href="https://www.instagram.com/itsbrandonbaily/" rel="noopener">Instagram</a><span>Kent, UK</span></p>
+</footer>
 </body>
 </html>

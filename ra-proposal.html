@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Hidden page: not linked from anywhere on the site and kept out of search engines. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Stunt proposal builder | Brandon Baily</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Caslon+Text:wght@700&family=Manrope:wght@400;500;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ra-proposal.css">
+</head>
+<body class="pb">
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__name" href="./">Brandon <span>Baily</span></a>
+    <span class="pb__crumb">Stunt proposal builder · RA Monster Events</span>
+    <button type="button" class="btn btn--orange btn--small" id="print">Save as PDF</button>
+  </div>
+</header>
+
+<main class="pb__layout">
+
+  <!-- Editor -->
+  <section class="pb__editor" aria-label="Proposal details">
+    <div class="pb__saved">
+      <label for="saved-list">Saved proposals</label>
+      <div class="pb__row">
+        <select id="saved-list"></select>
+        <button type="button" class="pb__btn" id="new">New</button>
+        <button type="button" class="pb__btn" id="duplicate">Duplicate</button>
+        <button type="button" class="pb__btn pb__btn--danger" id="delete">Delete</button>
+      </div>
+      <p class="pb__hint" id="status">Saved automatically in this browser.</p>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend>The stunt</legend>
+        <label>Stunt name <input name="title" placeholder="e.g. Two-wheel car slalom through the fire line"></label>
+        <div class="pb__grid">
+          <label>Act type
+            <select name="actType">
+              <option>Car stunt</option>
+              <option>Quad / ATV stunt</option>
+              <option>Motorbike stunt</option>
+              <option>Monster truck</option>
+              <option>Combined act</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Duration (minutes) <input name="duration" inputmode="numeric" placeholder="e.g. 4"></label>
+        </div>
+        <label>The pitch <textarea name="summary" rows="4" placeholder="What the crowd sees, why it's a show-stopper, and where it fits in the running order."></textarea></label>
+        <label>Where it fits in the show <input name="slot" placeholder="e.g. Finale, after the monster truck car crush"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Running order</legend>
+        <p class="pb__hint">Beat by beat, as the crowd will see it.</p>
+        <ol class="pb__list" data-list="steps"></ol>
+        <button type="button" class="pb__btn" data-add="steps">+ Add a beat</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Vehicles, kit and crew</legend>
+        <label>Vehicles <textarea name="vehicles" rows="2" placeholder="e.g. 1 × Ford Fiesta (two-wheel prepared), 2 × quads"></textarea></label>
+        <label>Props and kit <textarea name="kit" rows="2" placeholder="e.g. Kicker ramp, 4 × straw bales, pyro poles"></textarea></label>
+        <label>Performers and crew <textarea name="crew" rows="2" placeholder="e.g. Brandon Baily (driver), 1 × spotter, arena MC"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Arena requirements</legend>
+        <div class="pb__grid">
+          <label>Minimum arena size <input name="arenaSize" placeholder="e.g. 80 m × 50 m"></label>
+          <label>Surface <input name="surface" placeholder="e.g. Grass, firm and level"></label>
+          <label>Crowd-line distance <input name="crowdLine" placeholder="e.g. 10 m minimum"></label>
+          <label>Set-up / strike time <input name="setup" placeholder="e.g. 10 min / 5 min"></label>
+        </div>
+        <label>Other needs <textarea name="arenaNotes" rows="2" placeholder="Vehicle access, power, fire cover, sound cues, lighting…"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Safety</legend>
+        <p class="pb__hint">Main hazards and how they're controlled. Full risk assessment on request.</p>
+        <ol class="pb__list" data-list="risks"></ol>
+        <button type="button" class="pb__btn" data-add="risks">+ Add a hazard</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Rehearsal, dates and cost</legend>
+        <label>Rehearsal and development <textarea name="rehearsal" rows="2" placeholder="e.g. Two practice days in March before Pickering"></textarea></label>
+        <label>Proposed events / dates <textarea name="dates" rows="2" placeholder="e.g. Full 2027 tour from Pickering Showground"></textarea></label>
+        <div class="pb__grid">
+          <label>Fee <input name="fee" placeholder="e.g. £450 per show"></label>
+          <label>One-off costs <input name="costs" placeholder="e.g. £300 car prep"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>References</legend>
+        <label>Video / photo links <textarea name="links" rows="2" placeholder="One link per line"></textarea></label>
+        <label>Anything else <textarea name="notes" rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cover details</legend>
+        <div class="pb__grid">
+          <label>Prepared for <input name="forName" placeholder="RA Monster Events"></label>
+          <label>Prepared by <input name="byName" placeholder="Brandon Baily"></label>
+          <label>Date <input name="date" type="date"></label>
+          <label>Version <input name="version" placeholder="1"></label>
+          <label>Email <input name="email" type="email" placeholder="info@brandonbaily.co.uk"></label>
+          <label>Phone <input name="phone" type="tel"></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="pb__actions">
+      <button type="button" class="btn btn--orange" id="print2">Save as PDF / print</button>
+      <a class="btn btn--outline" id="email" href="#">Email as text</a>
+      <button type="button" class="btn btn--outline" id="copy">Copy as text</button>
+    </div>
+    <div class="pb__actions pb__actions--small">
+      <button type="button" class="pb__btn" id="export">Download backup (.json)</button>
+      <label class="pb__btn pb__file">Load backup <input type="file" id="import" accept="application/json,.json"></label>
+    </div>
+  </section>
+
+  <!-- Live preview (this is what prints) -->
+  <section class="pb__preview" aria-label="Proposal preview">
+    <article class="doc" id="doc"></article>
+  </section>
+</main>
+
+<script src="ra-proposal.js"></script>
+</body>
+</html>

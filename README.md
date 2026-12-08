@@ -10,3 +10,4 @@ Plain HTML, CSS and JavaScript, no build step. Hosted on Cloudflare, which redep
 - `assets/hero.jpg`: main photo
 - `assets/photos/`: gallery photos
 - `assets/about.mp4`: portrait video for the About section
+- `ra-proposal.html` (+ `ra-proposal.css`, `ra-proposal.js`): hidden stunt proposal builder for RA Monster Events. Not linked anywhere and marked `noindex`; open it at `/ra-proposal.html`. Proposals save in your browser only; use "Save as PDF" to send one.
